@@ -76,6 +76,7 @@ The sorting uses only comparisons (`is_earlier()`) and swaps (`swap()`). The app
 
 ## Demo
 https://drive.google.com/file/d/1MMDpdhxitRdDuY6Volq2VzlLhgaxJIr8/view?usp=sharing
+The above video showcases all the features of the app in action, whose functions are covered below in the Testing section.
 
 ## Problem Breakdown & Computational Thinking
 
@@ -136,7 +137,7 @@ flowchart TD
 | `requirements.txt` | Dependencies (`gradio`) |
 | `README.md` | This file |
 | `test_sort.py` | Tests for the sorting and the input checks |
-| `screenshots/` | Screenshots or GIF of the app and the test results |
+| 'LICENSE' | MIT license |
 
 **To run it:**
 1. Install Python 3. (A virtual environment is optional but recommended [3].)
@@ -145,8 +146,6 @@ flowchart TD
 4. Start the app: `python app.py`
 5. Open the `http://127.0.0.1:...` link that appears in the terminal.
 6. Click **Load queue** (or **Add submission**), then use Next, Back or Play.
-
-If you get an error about a port being unavailable, an older copy of the app is probably still running. Press `Ctrl+C` in its terminal, or close old terminals, and run `python app.py` again.
 
 **requirements.txt** contains: `gradio`
 
@@ -213,7 +212,7 @@ If you get an error about a port being unavailable, an older copy of the app is 
 | Back button | Click **Back** several times, including at step 1 | Moves back one step each time and stops at step 1 |Went back one step per click and stayed on step 1 at the start.|✔️|
 | Play and Pause | Click **Play**, then **Pause** part-way | The animation runs, then stops |The animation started corresponding to step 1, then paused when 'pause' was clicked without reaching the end.|✔️|
 | Speed slider | Run **Play** at the slowest and fastest speed | Steps change more slowly or quickly |Speed of the animation slowed as the slider approached right, and sped up when approached left.|✔️|
-| Pivot strategies | Load the same queue with each strategy | Different pivots and counters, same final order |Ran all 5 strategies on the example queue. First pivot and counters differed per run (First: 11 comparisons, Median-ofthree: 10 comparisons), and every run ended in the same order. Random gave a different pivot on repeat runs.|✔️|
+| Pivot strategies | Load the same queue with each strategy | Different pivots and counters, same final order |Ran all 5 strategies on the example queue. First pivot and counters differed per run (First: 11 comparisons, Median of three: 10 comparisons), and every run ended in the same order. Random gave a different pivot on repeat runs.|✔️|
 | Bad input in the app | Enter `S1, 25:00, a.py` and click **Load queue** | An error message naming line 1 appears and the app keeps working | See screenshot: <img width="542" height="138" alt="Screenshot 2026-12-11 211343" src="https://github.com/user-attachments/assets/0d16090b-c954-4b3f-a143-d14ff5ddb7fb" /> |✔️|
 | Buttons before loading | Click **Next** before **Load queue** | "Click 'Load queue' first" message | See screenshot: <img width="550" height="146" alt="Screenshot 2026-12-11 211610" src="https://github.com/user-attachments/assets/348d47ce-b9f4-4d58-8640-b9b83108d1fb" /> |✔️|
 
