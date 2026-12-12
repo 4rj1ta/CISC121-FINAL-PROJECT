@@ -158,12 +158,17 @@ If you get an error about a port being unavailable, an older copy of the app is 
 **requirements.txt** contains: `gradio`
 
 ## Render Link
-
-[Paste your Render link here: it should open the app straight away.]
+[https://cisc121-final-project-cjhk.onrender.com/](url)
 
 ## Testing
 
-**What was tried:** typical queues, edge cases (empty queue, one submission, already sorted, reverse sorted, all the same time, midnight and 23:59, blank lines), the tie rule, all five pivot strategies, and a range of bad inputs. Correct answers were checked by hand and with Python's `sorted()`, which is used **only** in `test_sort.py`.
+**What was tried:** 
+- Queues
+- Edge cases (empty queue, one submission, already sorted, reverse sorted, all the same time, midnight and 23:59, blank lines)
+- The tie rule
+- All five pivot strategies
+- Range of bad inputs.
+- Correct answers were checked by hand and with Python's `sorted()`, which is used **only** in `test_sort.py`.
 
 **Result: all 19 automated tests in `test_sort.py` passed.** Each test prints what actually happened, and the tests include 1,500 random queues across all five pivot strategies. Run `python test_sort.py` to repeat them.
 
