@@ -1,6 +1,6 @@
 # TA Grading Queue Organizer (Quick Sort)
 
-**GitHub repository:** [paste your repository link here]  |  **Live app (Render):** [https://cisc121-final-project-cjhk.onrender.com/](https://cisc121-final-project-cjhk.onrender.com/)
+**Live app (Render):** [https://cisc121-final-project-cjhk.onrender.com/](https://cisc121-final-project-cjhk.onrender.com/)
 
 ## Chosen Problem
 
