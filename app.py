@@ -3,6 +3,7 @@
 # (earliest submission first), one step at a time.
 
 import inspect
+import os
 import random
 import time
 from html import escape
@@ -516,7 +517,17 @@ with gr.Blocks(**page_options) as demo:
 
 # This starts the app when you run:  python app.py
 if __name__ == "__main__":
+    launch_options = {}
+
+    # On Render, a variable called PORT is set. The app must listen on that port,
+    # and on "0.0.0.0" so people on the internet can reach it.
+    # On your own computer PORT is not set, so Gradio just picks a free port by itself.
+    render_port = os.environ.get("PORT")
+    if render_port is not None:
+        launch_options["server_name"] = "0.0.0.0"
+        launch_options["server_port"] = int(render_port)
+
     if launch_takes_theme:
-        demo.launch(theme=my_theme)
-    else:
-        demo.launch()
+        launch_options["theme"] = my_theme
+
+    demo.launch(**launch_options)
