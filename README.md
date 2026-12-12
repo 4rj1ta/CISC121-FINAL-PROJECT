@@ -1,6 +1,6 @@
 # TA Grading Queue Organizer (Quick Sort)
 
-**GitHub repository:** [paste your repository link here]  |  **Live app (Render):** [paste your Render link here]
+**GitHub repository:** [paste your repository link here]  |  **Live app (Render):** [https://cisc121-final-project-cjhk.onrender.com/](https://cisc121-final-project-cjhk.onrender.com/)
 
 ## Chosen Problem
 
@@ -139,14 +139,14 @@ flowchart TD
 
 | File | What it is |
 |---|---|
-| `app.py` | The app: input checking, Quick Sort, and the Gradio page |
+| `app.py` | The app: input checking, Quick Sort, and the Gradio page [1], [2] |
 | `requirements.txt` | Dependencies (`gradio`) |
 | `README.md` | This file |
 | `test_sort.py` | Tests for the sorting and the input checks |
 | `screenshots/` | Screenshots or GIF of the app and the test results |
 
 **To run it:**
-1. Install Python 3.
+1. Install Python 3. (A virtual environment is optional but recommended [3].)
 2. In a terminal, go to this project folder.
 3. Install the requirements: `python -m pip install -r requirements.txt`
 4. Start the app: `python app.py`
@@ -158,11 +158,11 @@ If you get an error about a port being unavailable, an older copy of the app is 
 **requirements.txt** contains: `gradio`
 
 ## Render Link
-[https://cisc121-final-project-cjhk.onrender.com/](url)
+[https://cisc121-final-project-cjhk.onrender.com/](https://cisc121-final-project-cjhk.onrender.com/)
 
 ## Testing
 
-**What was tried (19 automated tests):** 
+**What was tried (27 automated tests):** 
 - Queues
 - Edge cases (empty queue, one submission, already sorted, reverse sorted, all the same time, midnight and 23:59, blank lines)
 - The tie rule
@@ -170,7 +170,7 @@ If you get an error about a port being unavailable, an older copy of the app is 
 - Range of bad inputs.
 - Correct answers were checked by hand and with Python's `sorted()`, which is used **only** in `test_sort.py`.
 
-**Result: all 19 automated tests in `test_sort.py` passed.** Each test prints what actually happened, and the tests include 1,500 random queues across all five pivot strategies. Run `python test_sort.py` to repeat them.
+**Result: all 27 automated tests in `test_sort.py` passed.** Each test prints what actually happened, and the tests include 1,500 random queues across all five pivot strategies. Run `python test_sort.py` to repeat them.
 
 <img width="873" height="207" alt="Screenshot 2026-12-11 203517" src="https://github.com/user-attachments/assets/b4384427-c934-4b73-9957-b541415a49ad" />
 
@@ -181,13 +181,13 @@ If you get an error about a port being unavailable, an older copy of the app is 
 | Normal queue (the app's built-in example, 7 submissions) | 7 lines, mixed times | S4521, S2210, S1042, S1100, S1188, S3307, S2999 | S4521, S2210, S1042, S1100, S1188, S3307, S2999 | Pass |
 | Tie in time | `S1100, 09:14` and `S1042, 09:14` | S1042, S1100 | S1042, S1100 | Pass |
 | Numeric tie rule | `S1042, 09:00` and `S99, 09:00` | S99, S1042 | S99, S1042 | Pass |
-| All the same time | `S50`, `S7`, `S300` all at 09:00 | S7, S50, S300 | S7, S50, S300 | Pass |
+| All the same time | 6 submissions (`S5`, `S3`, `S6`, `S1`, `S4`, `S2`) all at 09:00 | S1, S2, S3, S4, S5, S6 | S1, S2, S3, S4, S5, S6 | Pass |
 | One submission | `S1, 09:00` | S1 | S1 | Pass |
-| Already sorted | `S1 08:00`, `S2 09:00`, `S3 10:00` | S1, S2, S3 | S1, S2, S3 | Pass |
-| Reverse sorted | `S1 10:00`, `S2 09:00`, `S3 08:00` | S3, S2, S1 | S3, S2, S1 | Pass |
+| Already sorted | 10 submissions already in order of time | Same order as before, all marked final | Same order as before, all 10 marked final | Pass |
+| Reverse sorted | 10 submissions, latest first (`S10` at 18:00 down to `S1` at 09:00) | Earliest first (`S1`), latest last (`S10`) | Earliest (S1 at 09:00) first, latest (S10 at 18:00) last | Pass |
 | Midnight and 23:59 | `S1, 23:59` and `S2, 00:00` | S2, S1 | S2, S1 | Pass |
-| Blank lines in the input | `S1, 10:00`, two blank lines, `S2, 09:00` | S2, S1 | S2, S1 | Pass |
-| Every pivot strategy (First, Last, Middle, Random, Median of three) | 5 submissions, incl. a tie at 09:00 | S7, S3, S9, S5, S1 | S7, S3, S9, S5, S1 for all 5 strategies | Pass |
+| Blank lines in the input | `S1, 09:00`, a blank line, a line of spaces, `S2, 08:00` | 2 submissions read, blank lines ignored | 2 submissions read, blank lines ignored | Pass |
+| Every pivot strategy (First, Last, Middle, Random, Median of three) | A random queue of 20 submissions | The same, correct order for all 5 strategies | All 5 strategies gave the same sorted order | Pass |
 | 1,500 random queues (1 to 30 submissions, all 5 strategies) | Random times and student numbers | Same as the correct order worked out with `sorted()` | Same, every time | Pass |
 | Nothing lost or repeated | Every random queue above | Same number of submissions out as in, all marked final | Same number out as in, all marked final | Pass |
 | Original input is not changed by sorting | 3 submissions | The input list is unchanged | Input list unchanged after sorting | Pass |
@@ -210,7 +210,7 @@ If you get an error about a port being unavailable, an older copy of the app is 
 | Letter inside the student number | `S1x, 09:00, a.py` | A clear error message, no crash | "Line 1: 'S1x' is not a valid student id (use S followed by numbers, like S1042)" | Pass |
 | Empty student id | `, 09:00, a.py` | A clear error message, no crash | "Line 1: the student id and file name cannot be empty" | Pass |
 | Error names the right line | line 1 fine, line 2 `S2, 99:00, b.py` | A clear error message, no crash | "Line 2: '99:00' is not a real time (use HH:MM, like 09:30)" | Pass |
-| Too many submissions | 31 lines | A clear error message, no crash | "Please use 30 submissions or fewer." | Pass |
+| Too many submissions | 31 lines (30 lines is accepted) | A clear error message, no crash | "Please use 30 submissions or fewer." (30 lines accepted) | Pass |
 
 ### Testing in the app (by hand)
 
@@ -233,7 +233,12 @@ If you get an error about a port being unavailable, an older copy of the app is 
 
 **AI use:** I used Claude AI as a learning tool to gain more clarity on the assignment’s requirements, to help plan the app, explain the code and format this README. I wrote the initial logic behind the algorithm, and designed a basic Gradio interface, ran the app and the tests myself; then back-and-forth with Claude, co-wrote and reviewed the code to modify the UI's aesthetics, final code formatting for app.py, and formatting this README. Everything has been reviewed by me before submission to ensure cohesion.
 
-**Sources:**
-- [Gradio](https://www.gradio.app/) documentation, for building the interface.
-- The card layout was inspired by a separate Quick Sort example app that I found. [Name the source if you can.]
-- [Add any lecture notes, websites or other sources you used.]
+**Sources:** Gradio was learned from [1] and [2], and the Python virtual environment was set up following [3].
+
+**References** (IEEE style)
+
+- [1] Gradio, "Quickstart," *Gradio Guides*. Accessed: Dec. 11, 2026. [Online]. Available: https://gradio.app/guides/quickstart
+- [2] R. Ferdousi, "Build & Share Python Apps Instantly with Gradio and Hugging Face," *Medium*, Oct. 19, 2025. Accessed: Dec. 11, 2026. [Online]. Available: https://medium.com/%40turna.fardousi/build-share-python-apps-instantly-with-gradio-and-hugging-face-cb36d100d5e9
+- [3] Tech With Tim, "Python Virtual Environments - Full Tutorial for Beginners," *YouTube*, Mar. 16, 2024. Accessed: Dec. 11, 2026. [Online Video]. Available: https://www.youtube.com/watch?v=Y21OR1OPC9A
+
+The card layout was inspired by a separate Quick Sort example app that I found. [Name the source if you can, and add any lecture notes or other sources you used.]

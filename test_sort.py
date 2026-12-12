@@ -240,6 +240,55 @@ def test_pivot_comparison_counts():
     return "Comparison counts match the README table (sorted: First 190, Middle 54)"
 
 
+def test_midnight_and_last_minute():
+    items = read(["S1, 23:59, a.py", "S2, 00:00, b.py"])
+    result = final_labels(items)
+    assert result == ["S2 (00:00)", "S1 (23:59)"]
+    return "Order: " + ", ".join(result)
+
+
+def test_only_blank_lines():
+    message = error_message("\n\n  \n")
+    assert message is not None and "empty" in message
+    return "Message: " + message
+
+
+def test_minutes_out_of_range():
+    message = error_message("S1, 12:75, a.py")
+    assert message is not None and "Line 1" in message and "12:75" in message
+    return "Message: " + message
+
+
+def test_time_with_letters():
+    message = error_message("S1, ab:cd, a.py")
+    assert message is not None and "Line 1" in message and "ab:cd" in message
+    return "Message: " + message
+
+
+def test_student_id_with_no_number():
+    message = error_message("S, 09:00, a.py")
+    assert message is not None and "Line 1" in message
+    return "Message: " + message
+
+
+def test_letter_inside_student_number():
+    message = error_message("S1x, 09:00, a.py")
+    assert message is not None and "Line 1" in message and "S1x" in message
+    return "Message: " + message
+
+
+def test_empty_student_id():
+    message = error_message(", 09:00, a.py")
+    assert message is not None and "Line 1" in message and "empty" in message
+    return "Message: " + message
+
+
+def test_error_names_the_right_line():
+    message = error_message("S1, 09:00, a.py\nS2, 99:00, b.py")
+    assert message is not None and "Line 2" in message and "Line 1" not in message
+    return "Message: " + message
+
+
 ALL_TESTS = [
     ("Normal queue (example data)", test_normal_queue),
     ("Tie in time", test_tie_in_time),
@@ -248,11 +297,19 @@ ALL_TESTS = [
     ("One submission", test_one_submission),
     ("Already sorted", test_already_sorted),
     ("Reverse sorted", test_reverse_sorted),
+    ("Midnight and 23:59", test_midnight_and_last_minute),
     ("Empty queue", test_empty_queue),
+    ("Only blank lines", test_only_blank_lines),
     ("Blank lines ignored", test_blank_lines_ignored),
     ("Bad time", test_bad_time),
+    ("Minutes out of range", test_minutes_out_of_range),
+    ("Time with letters", test_time_with_letters),
     ("Bad student id", test_bad_student_id),
+    ("Student id with no number", test_student_id_with_no_number),
+    ("Letter inside the student number", test_letter_inside_student_number),
+    ("Empty student id", test_empty_student_id),
     ("Wrong number of parts", test_wrong_number_of_parts),
+    ("Error names the right line", test_error_names_the_right_line),
     ("Too many submissions", test_too_many),
     ("Add submission", test_add_submission),
     ("Pivot strategies agree", test_pivot_strategies_agree),
