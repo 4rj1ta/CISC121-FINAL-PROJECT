@@ -75,14 +75,7 @@ The animation is a step-by-step replay: every action is saved as a snapshot, and
 The sorting uses only comparisons (`is_earlier()`) and swaps (`swap()`). The app does **not** use `sorted()`, `list.sort()`, the `in` operator or any library function that sorts. They are used only in `test_sort.py`, to work out the correct answer to compare against. I chose to write Quick Sort by hand because the assignment requires it, and because the pivot, compare and swap steps are what the animation needs to show.
 
 ## Demo
-
-[Add at least one screenshot, GIF or short video of a run. Suggested set: start (unsorted), mid-sort (pivot and a comparison), and the end (all teal). Save them in a `screenshots` folder and link them like this:]
-
-```
-![Unsorted queue](screenshots/start.png)
-![Mid-sort: pivot and comparison](screenshots/middle.png)
-![Finished queue](screenshots/end.png)
-```
+https://drive.google.com/file/d/1MMDpdhxitRdDuY6Volq2VzlLhgaxJIr8/view?usp=sharing
 
 ## Problem Breakdown & Computational Thinking
 
