@@ -240,5 +240,3 @@ If you get an error about a port being unavailable, an older copy of the app is 
 - [1] Gradio, "Quickstart," *Gradio Guides*. Accessed: Dec. 11, 2026. [Online]. Available: https://gradio.app/guides/quickstart
 - [2] R. Ferdousi, "Build & Share Python Apps Instantly with Gradio and Hugging Face," *Medium*, Oct. 19, 2025. Accessed: Dec. 11, 2026. [Online]. Available: https://medium.com/%40turna.fardousi/build-share-python-apps-instantly-with-gradio-and-hugging-face-cb36d100d5e9
 - [3] Tech With Tim, "Python Virtual Environments - Full Tutorial for Beginners," *YouTube*, Mar. 16, 2024. Accessed: Dec. 11, 2026. [Online Video]. Available: https://www.youtube.com/watch?v=Y21OR1OPC9A
-
-The card layout was inspired by a separate Quick Sort example app that I found. [Name the source if you can, and add any lecture notes or other sources you used.]
