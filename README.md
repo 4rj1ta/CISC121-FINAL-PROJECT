@@ -224,9 +224,9 @@ If you get an error about a port being unavailable, an older copy of the app is 
 
 ## Author & Acknowledgment
 
-**Author:** [Your name and student number], CISC 121, Fall 2026
+**Author:** Arjita Chaudhary (20582410), CISC 121, Fall 2026
 
-**AI use:** [Edit this to say exactly what you did.] Claude (an AI assistant made by Anthropic) was used to help plan the app, write and explain the code, and draft this README. I reviewed the Quick Sort code, ran the app and the tests myself, and understand how each part works.
+**AI use:** I used Claude AI as a learning tool to gain more clarity on the assignment’s requirements, to help plan the app, explain the code and format this README. I wrote the initial logic behind the algorithm, and designed a basic Gradio interface, ran the app and the tests myself; then back-and-forth with Claude, co-wrote and reviewed the code to modify the UI's aesthetics, final code formatting for app.py, and formatting this README. Everything has been reviewed by me before submission to ensure cohesion.
 
 **Sources:**
 - [Gradio](https://www.gradio.app/) documentation, for building the interface.
