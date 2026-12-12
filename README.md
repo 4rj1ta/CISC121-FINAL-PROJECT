@@ -164,8 +164,7 @@ If you get an error about a port being unavailable, an older copy of the app is 
 - Correct answers were checked by hand and with Python's `sorted()`, which is used **only** in `test_sort.py`.
 
 **Result: all 27 automated tests in `test_sort.py` passed.** Each test prints what actually happened, and the tests include 1,500 random queues across all five pivot strategies. Run `python test_sort.py` to repeat them.
-
-<img width="873" height="207" alt="Screenshot 2026-12-11 203517" src="https://github.com/user-attachments/assets/b4384427-c934-4b73-9957-b541415a49ad" />
+<img width="1132" height="527" alt="Screenshot 2026-12-11 211947" src="https://github.com/user-attachments/assets/e7200fad-5f54-4fdc-9c1c-e33c91da1325" />
 
 ### Sorting tests (expected vs actual)
 
@@ -206,8 +205,6 @@ If you get an error about a port being unavailable, an older copy of the app is 
 | Too many submissions | 31 lines (30 lines is accepted) | A clear error message, no crash | "Please use 30 submissions or fewer." (30 lines accepted) | Pass |
 
 ### Testing in the app (by hand)
-
-[Fill in "Actual" and "Pass?" after clicking through the app.]
 
 | Test | What to do | Expected | Actual | Pass? |
 |---|---|---|---|---|
