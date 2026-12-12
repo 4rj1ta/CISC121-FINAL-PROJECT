@@ -162,7 +162,7 @@ If you get an error about a port being unavailable, an older copy of the app is 
 
 ## Testing
 
-**What was tried:** 
+**What was tried (19 automated tests):** 
 - Queues
 - Edge cases (empty queue, one submission, already sorted, reverse sorted, all the same time, midnight and 23:59, blank lines)
 - The tie rule
@@ -172,7 +172,7 @@ If you get an error about a port being unavailable, an older copy of the app is 
 
 **Result: all 19 automated tests in `test_sort.py` passed.** Each test prints what actually happened, and the tests include 1,500 random queues across all five pivot strategies. Run `python test_sort.py` to repeat them.
 
-[Add a screenshot of the terminal output of `python test_sort.py` here, for example `![Test results](screenshots/tests.png)`]
+<img width="873" height="207" alt="Screenshot 2026-12-11 203517" src="https://github.com/user-attachments/assets/b4384427-c934-4b73-9957-b541415a49ad" />
 
 ### Sorting tests (expected vs actual)
 
